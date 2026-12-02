@@ -32,14 +32,14 @@ RSpec.configure do |c|
       if fact_on(host, 'operatingsystem') == 'RedHat'
         on(host, 'mv /etc/yum.repos.d/redhat.repo /etc/yum.repos.d/internal-mirror.repo')
       end
-      on(host, 'yum update -y -q') if fact_on(host, 'osfamily') == 'RedHat'
+      on(host, 'yum update -y -q') if fact_on(host, 'os.family') == 'RedHat'
 
       on host, puppet('module', 'install', 'puppetlabs-stdlib'), { :acceptable_exit_codes => [0,1] }
       on host, puppet('module', 'install', 'puppetlabs-apt', '--version', '2.1.0'), { :acceptable_exit_codes => [0,1] }
       on host, puppet('module', 'install', 'stahnma-epel'), { :acceptable_exit_codes => [0,1] }
 
       # net-tools required for netstat utility being used by some tests
-      if fact_on(host, 'osfamily') == 'RedHat' && fact_on(host, 'operatingsystemmajrelease') == '7'
+      if fact_on(host, 'os.family') == 'RedHat' && fact_on(host, 'operatingsystemmajrelease') == '7'
         on(host, 'yum install -y net-tools device-mapper')
       end
 

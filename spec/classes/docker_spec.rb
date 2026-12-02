@@ -3,13 +3,25 @@ require 'spec_helper'
 describe 'docker', :type => :class do
   context "on Debian" do
     let(:facts) { {
-      :osfamily               => 'Debian',
-      :os                     => { family: 'Debian', name: 'Ubuntu' },
-      :operatingsystem        => 'Ubuntu',
-      :lsbdistid              => 'Ubuntu',
-      :lsbdistcodename        => 'maverick',
+      :os => {
+        :architecture => "amd64",
+        :distro => {
+          :codename => "maverick",
+          :id => "Ubuntu",
+          :release => {
+            :full => "10.04",
+            :major => "10"
+          }
+        },
+        :family => "Debian",
+        :hardware => "x86_64",
+        :name => "Ubuntu",
+        :release => {
+          :full => "10.04",
+          :major => "10"
+        },
+      },
       :kernelrelease          => '3.8.0-29-generic',
-      :operatingsystemrelease => '10.04',
     } }
     service_config_file = '/etc/default/docker'
     storage_config_file = '/etc/default/docker'
@@ -228,12 +240,25 @@ describe 'docker', :type => :class do
 
   context 'specific to Ubuntu Maverick' do
     let(:facts) { {
-      :osfamily               => 'Debian',
-      :operatingsystem        => 'Ubuntu',
-      :lsbdistid              => 'Ubuntu',
-      :lsbdistcodename        => 'maverick',
+      :os => {
+        :architecture => "amd64",
+        :distro => {
+          :codename => "maverick",
+          :id => "Ubuntu",
+          :release => {
+            :full => "10.04",
+            :major => "10"
+          }
+        },
+        :family => "Debian",
+        :hardware => "x86_64",
+        :name => "Ubuntu",
+        :release => {
+          :full => "10.04",
+          :major => "10"
+        },
+      },
       :kernelrelease          => '3.8.0-29-generic',
-      :operatingsystemrelease => '10.04',
     } }
 
     context 'with no parameters' do
@@ -254,10 +279,24 @@ describe 'docker', :type => :class do
 
   context 'specific to Debian wheezy' do
     let(:facts) { {
-      :osfamily        => 'Debian',
-      :operatingsystem => 'Debian',
-      :lsbdistid       => 'Debian',
-      :lsbdistcodename => 'wheezy',
+      :os => {
+        :architecture => "amd64",
+        :distro => {
+          :codename => "wheezy",
+          :id => "Debian",
+          :release => {
+            :full => "7.11",
+            :major => "7"
+          }
+        },
+        :family => "Debian",
+        :hardware => "x86_64",
+        :name => "Debian",
+        :release => {
+          :full => "7.11",
+          :major => "7"
+        },
+      },
       :kernelrelease   => '3.12-1-amd64'
     } }
 

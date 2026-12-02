@@ -48,12 +48,12 @@ class docker::service (
   $extra_parameters_array = any2array($extra_parameters)
   $shell_values_array = any2array($shell_values)
 
-  case $::osfamily {
+  case $facts['os']['family'] {
     'Debian': {
       $hasstatus     = true
       $hasrestart    = false
 
-      case $::operatingsystem {
+      case $facts['os']['name'] {
         'Debian': {
           # Do nothing as Debian doesn't have Upstart
         }
@@ -75,7 +75,7 @@ class docker::service (
       }
     }
     'RedHat': {
-      if ($::operatingsystem == 'Fedora') or (versioncmp($::operatingsystemrelease, '7.0') >= 0) {
+      if ($facts['os']['name'] == 'Fedora') or (versioncmp(facts['os']['release']['full'], '7.0') >= 0) {
         $template = 'docker.rhel7.erb'
       } else {
         $template = 'docker.erb'
@@ -122,7 +122,7 @@ class docker::service (
     }
   }
 
-  if $::operatingsystem == 'Ubuntu' and versioncmp($::operatingsystemrelease, '15.04') < 0 {
+  if $facts['os']['name'] == 'Ubuntu' and versioncmp($facts['os']['release']['full'], '15.04') < 0 {
     $provider = 'upstart'
   } else {
     $provider = undef

@@ -3,12 +3,25 @@ require 'spec_helper'
 describe 'docker::exec', :type => :define do
   let(:title) { 'sample' }
 	let(:facts) { {
-		:osfamily                  => 'Debian',
-		:operatingsystem           => 'Debian',
-		:lsbdistid                 => 'Debian',
-		:lsbdistcodename           => 'jessie',
+    :os => {
+        :architecture => "amd64",
+        :distro => {
+          :codename => "jessie",
+          :id => "Debian",
+          :release => {
+            :full => "8.0",
+            :major => "8"
+          }
+        },
+        :family => "Debian",
+        :hardware => "x86_64",
+        :name => "Debian",
+        :release => {
+          :full => "8.0",
+          :major => "8"
+        },
+      },
 		:kernelrelease             => '3.2.0-4-amd64',
-		:operatingsystemmajrelease => '8',
 	} }
 
   context 'when running detached' do

@@ -6,13 +6,13 @@
 #
 class docker::install {
   validate_string($docker::version)
-  validate_re($::osfamily, '^(Debian|RedHat|Archlinux)$', 'This module only works on Debian, Red Hat and Archlinux based systems.')
-  validate_string($::kernelrelease)
+  validate_re($facts['os']['family'], '^(Debian|RedHat|Archlinux)$', 'This module only works on Debian, Red Hat and Archlinux based systems.')
+  validate_string($facts['kernelrelease'])
   validate_bool($docker::use_upstream_package_source)
 
   ensure_packages($docker::prerequired_packages)
 
-  case $::osfamily {
+  case $facts['os']['family'] {
     'Debian': {
       if $docker::manage_package {
         Package['apt-transport-https'] -> Package['docker']
@@ -41,8 +41,8 @@ class docker::install {
         }
       }
 
-      if $::operatingsystem == 'Ubuntu' {
-        case $::operatingsystemrelease {
+      if $facts['os']['name'] == 'Ubuntu' {
+        case $facts['os']['release']['full'] {
           # On Ubuntu 12.04 (precise) install the backported 13.10 (saucy) kernel
           '12.04': { $kernelpackage = [
                                         'linux-image-generic-lts-trusty',
@@ -50,8 +50,8 @@ class docker::install {
                                       ]
           }
           # determine the package name for 'linux-image-extra-$(uname -r)' based
-          # on the $::kernelrelease fact
-          default: { $kernelpackage = "linux-image-extra-${::kernelrelease}" }
+          # on the kernelrelease fact
+          default: { $kernelpackage = "linux-image-extra-${facts['kernelrelease']}" }
         }
         $manage_kernel = $docker::manage_kernel
       } else {
@@ -60,18 +60,18 @@ class docker::install {
       }
     }
     'RedHat': {
-      if $::operatingsystem == 'Amazon' {
-        if versioncmp($::operatingsystemrelease, '3.10.37-47.135') < 0 {
+      if $facts['os']['name'] == 'Amazon' {
+        if versioncmp($facts['os']['release']['full'], '3.10.37-47.135') < 0 {
           fail('Docker needs Amazon version to be at least 3.10.37-47.135.')
         }
       }
-      elsif versioncmp($::operatingsystemrelease, '6.5') < 0 {
+      elsif versioncmp($facts['os']['release']['full'], '6.5') < 0 {
         fail('Docker needs RedHat/CentOS version to be at least 6.5.')
       }
 
       $manage_kernel = false
 
-      if ($::operatingsystem != 'Amazon') and ($::operatingsystem != 'Fedora') {
+      if ($facts['os']['name'] != 'Amazon') and ($facts['os']['name'] != 'Fedora') {
         if ($docker::use_upstream_package_source) {
           include 'epel'
           if $docker::manage_package {
@@ -90,7 +90,7 @@ class docker::install {
       }
     }
     default: {
-      fail("module not supported on ${::osfamily}")
+      fail("module not supported on ${facts['os']['family']}")
     }
   }
 

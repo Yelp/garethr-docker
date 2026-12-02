@@ -132,7 +132,7 @@ define docker::run(
     }
   } else {
 
-    case $::osfamily {
+    case $facts['os']['family'] {
       'Debian': {
         $initscript = "/etc/init.d/docker-${sanitised_title}"
         $init_template = 'docker/etc/init.d/docker-run.erb'
@@ -143,7 +143,7 @@ define docker::run(
         $mode = '0755'
       }
       'RedHat': {
-        if versioncmp($::operatingsystemrelease, '7.0') < 0 {
+        if versioncmp($facts['os']['release']['full'], '7.0') < 0 {
           $initscript     = "/etc/init.d/docker-${sanitised_title}"
           $init_template  = 'docker/etc/init.d/docker-run.erb'
           $hasstatus      = undef
@@ -195,7 +195,7 @@ define docker::run(
       -> File[$initscript]
     }
 
-    $enable = $::lsbdistcodename ? {
+    $enable = $facts['os']['distro']['codename'] ? {
       # upstart
       'lucid'   => true,
       'trusty'  => true,

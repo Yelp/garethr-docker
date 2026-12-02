@@ -35,9 +35,9 @@ class docker::params {
   $service_name_default         = 'docker'
   $docker_command_default       = 'docker'
   $docker_group_default         = 'docker'
-  case $::osfamily {
+  case $facts['os']['family'] {
     'Debian' : {
-      case $::operatingsystem {
+      case $facts['os']['name'] {
         'Ubuntu' : {
           $package_name   = $package_name_default
           $service_name   = $service_name_default
@@ -55,10 +55,10 @@ class docker::params {
       $detach_service_in_init = true
     }
     'RedHat' : {
-      if $::operatingsystem == 'Fedora' {
+      if $facts['os']['name'] == 'Fedora' {
         $package_name   = 'docker-io'
         $use_upstream_package_source = false
-      } elsif (versioncmp($::operatingsystemrelease, '7.0') < 0) and $::operatingsystem != 'Amazon' {
+      } elsif (versioncmp($facts['os']['release']['full'], '7.0') < 0) and $facts['os']['name'] != 'Amazon' {
         $package_name   = 'docker-io'
         $use_upstream_package_source = true
       } else {
@@ -68,7 +68,7 @@ class docker::params {
       $package_source_location = ''
       $service_name   = $service_name_default
       $docker_command = $docker_command_default
-      if versioncmp($::operatingsystemrelease, '7.0') < 0 {
+      if versioncmp($facts['os']['release']['full'], '7.0') < 0 {
         $detach_service_in_init = true
         $docker_group = $docker_group_default
       } else {
@@ -101,8 +101,8 @@ class docker::params {
   # Special extra packages are required on some OSes.
   # Specifically apparmor is needed for Ubuntu:
   # https://github.com/docker/docker/issues/4734
-  $prerequired_packages = $::osfamily ? {
-    'Debian' => $::operatingsystem ? {
+  $prerequired_packages = $facts['os']['family'] ? {
+    'Debian' => $facts['os']['name'] ? {
       'Debian' => ['apt-transport-https', 'cgroupfs-mount'],
       'Ubuntu' => ['apt-transport-https', 'cgroup-lite', 'apparmor'],
       default  => [],
