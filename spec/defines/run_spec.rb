@@ -4,13 +4,26 @@ require 'spec_helper'
 
   describe 'docker::run', :type => :define do
     let(:facts) { {
+      :os => {
+        :architecture => "amd64",
+        :distro => {
+          :codename => "jessie",
+          :id => "Debian",
+          :release => {
+            :full => "8.0",
+            :major => "8"
+          }
+        },
+        :family => osfamily,
+        :hardware => "x86_64",
+        :name => "Debian",
+        :release => {
+          :full => "8.0",
+          :major => "8"
+        },
+      },
       :osfamily                  => osfamily,
-      :operatingsystem           => 'Debian',
-      :lsbdistid                 => 'Debian',
-      :lsbdistcodename           => 'jessie',
       :kernelrelease             => '3.2.0-4-amd64',
-      :operatingsystemmajrelease => '8',
-      :operatingsystemrelease => '6',
     } }
     let(:title) { 'sample' }
 

@@ -144,7 +144,7 @@
 #   Default is empty
 #
 class docker(
-  $version                     = $docker::params::version,
+  Optional[String] $version    = $docker::params::version,
   $ensure                      = $docker::params::ensure,
   $prerequired_packages        = $docker::params::prerequired_packages,
   $tcp_bind                    = $docker::params::tcp_bind,
@@ -157,7 +157,7 @@ class docker(
   $service_enable              = $docker::params::service_enable,
   $root_dir                    = $docker::params::root_dir,
   $tmp_dir                     = $docker::params::tmp_dir,
-  $manage_kernel               = $docker::params::manage_kernel,
+  Boolean $manage_kernel       = $docker::params::manage_kernel,
   $dns                         = $docker::params::dns,
   $dns_search                  = $docker::params::dns_search,
   $socket_group                = $docker::params::socket_group,
@@ -176,18 +176,14 @@ class docker(
   $dm_datadev                  = $docker::params::dm_datadev,
   $dm_metadatadev              = $docker::params::dm_metadatadev,
   $execdriver                  = $docker::params::execdriver,
-  $manage_package              = $docker::params::manage_package,
+  Boolean $manage_package      = $docker::params::manage_package,
   $package_name                = $docker::params::package_name,
   $service_name                = $docker::params::service_name,
   $docker_command              = $docker::params::docker_command,
-  $docker_users                = [],
+  Array $docker_users          = [],
 ) inherits docker::params {
 
-  validate_string($version)
-  validate_re($::osfamily, '^(Debian|RedHat|Archlinux)$', 'This module only works on Debian and Red Hat based systems.')
-  validate_bool($manage_kernel)
-  validate_bool($manage_package)
-  validate_array($docker_users)
+  validate_re($facts['os']['family'], '^(Debian|RedHat|Archlinux)$', 'This module only works on Debian and Red Hat based systems.')
 
   if $log_level {
     validate_re($log_level, '^(debug|info|warn|error|fatal)$', 'log_level must be one of debug, info, warn, error or fatal')
