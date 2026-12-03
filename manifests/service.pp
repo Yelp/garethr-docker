@@ -75,7 +75,7 @@ class docker::service (
       }
     }
     'RedHat': {
-      if ($facts['os']['name'] == 'Fedora') or (versioncmp(facts['os']['release']['full'], '7.0') >= 0) {
+      if ($facts['os']['name'] == 'Fedora') or (versioncmp($facts['os']['release']['full'], '7.0') >= 0) {
         $template = 'docker.rhel7.erb'
       } else {
         $template = 'docker.erb'
